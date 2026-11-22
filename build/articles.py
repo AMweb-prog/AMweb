@@ -27,7 +27,8 @@ LOC = {
         hub_title='Conseils web pour entreprises au Maroc : prix, SEO, e-commerce | AMweb',
         hub_desc="Guides pratiques pour réussir en ligne au Maroc : prix d'un site web, site vitrine ou e-commerce, Google Maps, CRM, vente en ligne. Par AMweb, Kénitra.",
         hub_kw='conseils site web Maroc, blog web Maroc, prix site web Maroc, SEO Maroc, e-commerce Maroc',
-        blog_name='Conseils AMweb', inlang='fr-MA'),
+        blog_name='Conseils AMweb', inlang='fr-MA',
+        byline="Rédigé par <a href=\"{home}#about\">l'équipe AMweb</a>, studio web et digital à Kénitra", updated='Mis à jour le'),
     'en': dict(
         home='Home', blog='Blog', crumbs='Breadcrumb', minread='min read', toc='Contents',
         sources='Sources and references', related='Read also.', faq='Frequently asked questions.', audit='Free audit',
@@ -41,7 +42,8 @@ LOC = {
         hub_title='Web advice for businesses in Morocco: prices, SEO, e-commerce | AMweb',
         hub_desc='Practical guides to succeed online in Morocco: website prices, showcase site or online store, Google Maps, CRM, selling online. By AMweb, Kénitra.',
         hub_kw='website advice Morocco, web blog Morocco, website price Morocco, SEO Morocco, e-commerce Morocco',
-        blog_name='AMweb Blog', inlang='en'),
+        blog_name='AMweb Blog', inlang='en',
+        byline='Written by <a href="{home}#about">the AMweb team</a>, web and digital studio in Kénitra', updated='Updated'),
     'ar': dict(
         home='الرئيسية', blog='نصائح', crumbs='مسار التصفح', minread='دقائق للقراءة', toc='المحتويات',
         sources='المصادر والمراجع', related='اقرأ أيضاً.', faq='أسئلة شائعة.', audit='تدقيق مجاني',
@@ -55,7 +57,8 @@ LOC = {
         hub_title='نصائح الويب للشركات في المغرب: الأسعار، SEO، التجارة الإلكترونية | AMweb',
         hub_desc='أدلة عملية للنجاح على الإنترنت في المغرب: سعر الموقع، موقع تعريفي أم متجر إلكتروني، الظهور على خرائط Google، أنظمة CRM، البيع عبر الإنترنت.',
         hub_kw='نصائح موقع إلكتروني المغرب, سعر موقع إلكتروني المغرب, تحسين محركات البحث المغرب, متجر إلكتروني المغرب',
-        blog_name='نصائح AMweb', inlang='ar-MA'),
+        blog_name='نصائح AMweb', inlang='ar-MA',
+        byline='كتبه <a href="{home}#about">فريق AMweb</a>، استوديو الويب والرقمي في القنيطرة', updated='آخر تحديث'),
 }
 
 
@@ -175,6 +178,14 @@ def _slug_ids(body):
     return re.sub(r'<h2>(.*?)</h2>', rep, body)
 
 
+def _updated(a, L, lang):
+    """' · Updated on <date>' when the article was edited after its publication day."""
+    pub, upd = str(a['date_pub'])[:10], str(a.get('updated_at') or '')[:10]
+    if not upd or upd <= pub:
+        return ''
+    return f' · {L["updated"]} <time datetime="{upd}">{fmt_date(upd, lang)}</time>'
+
+
 def article_page(a, siblings, lang, shell):
     L = LOC[lang]
     d = DIRS[lang]
@@ -196,6 +207,7 @@ def article_page(a, siblings, lang, shell):
           <p class="post-meta"><span class="post-cat">{a['categorie']}</span><span>{mins} {L['minread']}</span><time datetime="{a['date_pub']}">{fmt_date(a['date_pub'], lang)}</time></p>
           <h1 class="page-title display">{a['h1']}</h1>
           <p class="lead post-lead">{a['chapo']}</p>
+          <p class="post-byline">{L['byline'].format(home='../index.html')}{_updated(a, L, lang)}</p>
         </div>
       </header>
       <div class="wrap post-cover"><div class="art"><img src="{img_src(a['image'], root)}" alt="{html.escape(L['alt'] + re.sub('<[^>]+>', '', a['h1']), quote=True)}" width="1200" height="1400" decoding="async" /></div></div>
@@ -225,8 +237,8 @@ def article_page(a, siblings, lang, shell):
     path = f"{d}conseils/{a['slug']}.html"
     graph = [{"@type": "Article", "headline": a['h1'], "description": a['description'], "datePublished": str(a['date_pub'])[:10],
               "dateModified": str(a.get('updated_at') or a['date_pub'])[:10],
-              "inLanguage": L['inlang'], "author": {"@type": "Organization", "name": "AMweb", "url": BASE},
-              "publisher": {"@type": "Organization", "name": "AMweb", "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-512.png"}},
+              "inLanguage": L['inlang'], "author": {"@type": "Organization", "@id": BASE + "#localbusiness", "name": "AMweb", "url": BASE},
+              "publisher": {"@type": "Organization", "@id": BASE + "#localbusiness", "name": "AMweb", "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-512.png"}},
               "image": img_abs(a['image']), "mainEntityOfPage": BASE + path,
               "citation": [s['url'] for s in (a.get('sources') or []) if s.get('url')]}]
     if faq:

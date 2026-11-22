@@ -291,6 +291,8 @@ body::after {
   line-height: 1.04;
   margin-bottom: 28px;
 }
+.hero-title .hero-kicker { display: block; font-family: var(--font-mono); font-weight: 500; font-size: clamp(11px, .4vw + 9px, 14px); line-height: 1.5; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-fg); margin-bottom: 18px; }
+[lang="ar"] .hero-title .hero-kicker { font-family: inherit; letter-spacing: 0; text-transform: none; font-size: clamp(13px, .4vw + 11px, 16px); }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 .hero-title .line > span { display: block; }
 .js .hero-title .line > span { transform: translateY(108%); }
@@ -554,7 +556,7 @@ body::after {
 .footer-logo .lg-ob, .footer-logo .lg-of { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .js .footer-logo .lg-ob, .js .footer-logo .lg-of { stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease); }
 .js .footer-logo.is-in .lg-ob, .js .footer-logo.is-in .lg-of { stroke-dashoffset: 0; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 48px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; }
 .footer-tag { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 1.8vw, 1.6rem); letter-spacing: -.03em; line-height: 1.25; max-width: 20ch; }
 .footer h3 { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 .footer-grid ul { display: grid; gap: 10px; }
@@ -858,7 +860,7 @@ a.inc-link:hover h3 { color: var(--accent-fg); }
 .link-inline { font-size: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footer-legal { display: inline-flex; gap: 18px; flex-wrap: wrap; }
 .footer-legal a:hover, .link-inline:hover { color: var(--text); }
-.footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+.footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 
 /* ---------- Free audit ---------- */
 .audit { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 100px); align-items: start; }
@@ -969,6 +971,8 @@ a.inc-link:hover h3 { color: var(--accent-fg); }
 .sources ul li { font-size: 15px; }
 
 .page-head--post .page-title { max-width: 22ch; font-size: clamp(2.1rem, 4.8vw, 4.4rem); }
+.post-byline { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.post-byline a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 26px; font-size: 14px; color: var(--muted); }
 .post-cat { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; color: var(--accent-fg); padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); }
 .post-lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); color: var(--muted); }
@@ -1233,7 +1237,8 @@ h1, h2, h3, .display { overflow-wrap: break-word; }
 .footer-grid li.mail-sub a { padding-block: 2px 6px; }
 
 /* ---------------- Form sending (admin inbox) ---------------- */
-.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* honeypot: visually hidden in place (a far-off left offset widens the page in RTL) */
+.hp { position: absolute !important; inset-inline-start: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none; }
 .spin { display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: amw-spin .7s linear infinite; vertical-align: -.15em; }
 @keyframes amw-spin { to { transform: rotate(360deg); } }
 [aria-busy="true"] { cursor: progress; opacity: .85; }

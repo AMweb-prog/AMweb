@@ -210,6 +210,15 @@ def footer(c):
             <li><a href="{c.get('blog', r + 'conseils.html')}">[[Conseils|Blog]]</a></li>
           </ul>
         </nav>
+        <nav aria-label="[[Zones et métiers|Areas and trades]]">
+          <h3>[[Zones et métiers|Areas and trades]]</h3>
+          <ul>
+            <li><a href="{r}creation-site-web-kenitra.html">[[Agence web Kénitra|Web agency Kénitra]]</a></li>
+            <li><a href="{r}creation-site-web-rabat.html">[[Agence web Rabat|Web agency Rabat]]</a></li>
+            <li><a href="{r}creation-site-web-sale.html">[[Agence web Salé|Web agency Salé]]</a></li>
+            <li><a href="{r}creation-site-web-par-metier.html">[[Site web par métier|Website by trade]]</a></li>
+          </ul>
+        </nav>
         <div>
           <h3>[[Contact|Contact]]</h3>
           <ul>
