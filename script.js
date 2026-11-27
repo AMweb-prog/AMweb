@@ -183,7 +183,7 @@
           box.setAttribute('role', 'status');
           box.innerHTML = '<i class="ph ph-check-circle" aria-hidden="true"></i><div><strong></strong><span></span></div>';
           box.querySelector('strong').textContent = opts.okTitle || T3("Merci, c'est bien reçu !", 'Thank you, we got it!', 'شكراً، توصلنا بطلبك!');
-          box.querySelector('span').textContent = opts.okText || T3('On vous répond sous 2 h (du lundi au vendredi, 9 h - 18 h).', 'We reply within 2 hours (Monday to Friday, 9am - 6pm).', 'نرد عليك خلال ساعتين (من الاثنين إلى الجمعة، 9:00 - 18:00).');
+          box.querySelector('span').textContent = opts.okText || T3('On vous répond sous 2 h (du lundi au samedi, 8 h - minuit).', 'We reply within 2 hours (Monday to Saturday, 8am - midnight).', 'نرد عليك خلال ساعتين (من الاثنين إلى السبت، 8:00 - منتصف الليل).');
           if (!opts.noBox) place(box);
           if (opts.onDone) opts.onDone();
           return true;
@@ -578,14 +578,14 @@
     t._h = setTimeout(() => t.classList.remove('is-on'), 2600);
   }
 
-  /* ---------------- Live studio status (Mo-Fr 09:00-18:00, Kénitra time) ---------------- */
+  /* ---------------- Live studio status (Mo-Sa 08:00-24:00, same as Google Business Profile, Kénitra time) ---------------- */
   function initStatus() {
     const els = Array.from(document.querySelectorAll('[data-status]'));
     if (!els.length || !window.Intl) return;
     const T = {
-      fr: { open: 'Studio ouvert, réponse rapide', today: "Fermé, ouvre aujourd'hui à 9h", tomorrow: 'Fermé, ouvre demain à 9h', monday: 'Fermé, ouvre lundi à 9h', clock: t => `${t} à Kénitra` },
-      en: { open: 'Studio open, quick reply', today: 'Closed, opens today at 9am', tomorrow: 'Closed, opens tomorrow at 9am', monday: 'Closed, opens Monday at 9am', clock: t => `${t} in Kénitra` },
-      ar: { open: 'الاستوديو مفتوح، رد سريع', today: 'مغلق، يفتح اليوم على الساعة 9', tomorrow: 'مغلق، يفتح غداً على الساعة 9', monday: 'مغلق، يفتح يوم الاثنين على الساعة 9', clock: t => `${t} بالقنيطرة` }
+      fr: { open: 'Studio ouvert, réponse rapide', today: "Fermé, ouvre aujourd'hui à 8h", tomorrow: 'Fermé, ouvre demain à 8h', monday: 'Fermé, ouvre lundi à 8h', clock: t => `${t} à Kénitra` },
+      en: { open: 'Studio open, quick reply', today: 'Closed, opens today at 8am', tomorrow: 'Closed, opens tomorrow at 8am', monday: 'Closed, opens Monday at 8am', clock: t => `${t} in Kénitra` },
+      ar: { open: 'الاستوديو مفتوح، رد سريع', today: 'مغلق، يفتح اليوم على الساعة 8', tomorrow: 'مغلق، يفتح غداً على الساعة 8', monday: 'مغلق، يفتح يوم الاثنين على الساعة 8', clock: t => `${t} بالقنيطرة` }
     };
     let fmt;
     try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Casablanca', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
@@ -595,10 +595,10 @@
       const get = k => (parts.find(x => x.type === k) || {}).value;
       const day = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(get('weekday'));
       const mins = (+get('hour')) * 60 + (+get('minute'));
-      const weekday = day >= 0 && day <= 4;
-      const open = weekday && mins >= 540 && mins < 1080;
+      const workday = day >= 0 && day <= 5;            // Monday to Saturday, Sunday closed
+      const open = workday && mins >= 480;              // 08:00 to midnight
       let key = 'open';
-      if (!open) key = weekday && mins < 540 ? 'today' : (day >= 0 && day <= 3 ? 'tomorrow' : 'monday');
+      if (!open) key = workday ? 'today' : 'tomorrow';  // before 8am, or Sunday (opens Monday = tomorrow)
       const L = T[lang];
       els.forEach(el => {
         el.classList.add('is-ready');
@@ -953,7 +953,7 @@
           details: { article: topic || null },
         }, {
           form, waMsg: msg,
-          okText: T3('On vous répond personnellement sous 2 h en semaine.', 'We reply personally within 2 hours on weekdays.', 'نجيبك شخصياً خلال ساعتين في أيام العمل.'),
+          okText: T3('On vous répond personnellement sous 2 h, du lundi au samedi.', 'We reply personally within 2 hours, Monday to Saturday.', 'نجيبك شخصياً خلال ساعتين، من الاثنين إلى السبت.'),
           onDone: () => { track('ask_question', { topic: topic || 'general' }); form.reset(); },
         });
       });

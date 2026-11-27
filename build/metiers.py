@@ -46,12 +46,35 @@ def plain(s):
     return re.sub('<[^>]+>', '', s)
 
 
+_RELATED = {}
+
+
+def _related_map():
+    # Each trade links to the next trades of its category (in a circle), then to 2 trades of
+    # other categories, picked among those that have received the fewest links so far.
+    # Result: every trade page gets about the same number of internal links.
+    count = {x['slug']: 0 for x in METIERS}
+    out = {}
+    for m in METIERS:
+        cat = [x for x in METIERS if x['cat'] == m['cat']]
+        j = cat.index(m)
+        out[m['slug']] = [cat[(j + k) % len(cat)] for k in range(1, min(5, len(cat)))]
+        for x in out[m['slug']]:
+            count[x['slug']] += 1
+    for m in METIERS:
+        for _ in range(2):
+            taken = {x['slug'] for x in out[m['slug']]}
+            cands = [x for x in METIERS if x['cat'] != m['cat'] and x['slug'] not in taken]
+            best = min(cands, key=lambda x: (count[x['slug']], METIERS.index(x)))
+            out[m['slug']].append(best)
+            count[best['slug']] += 1
+    return out
+
+
 def related(m):
-    same = [x for x in METIERS if x['cat'] == m['cat'] and x['slug'] != m['slug']]
-    other = [x for x in METIERS if x['cat'] != m['cat']]
-    i = METIERS.index(m)
-    pick = same[:4] + [other[i % len(other)]]
-    return pick[:5]
+    if not _RELATED:
+        _RELATED.update(_related_map())
+    return _RELATED[m['slug']]
 
 
 def prices_block(m):

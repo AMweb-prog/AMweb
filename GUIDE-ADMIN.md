@@ -218,7 +218,8 @@ Le fichier `amweb.ma/llms.txt` résume le site pour les assistants IA (ChatGPT, 
 
 ## Prise de contact : réponse sous 2 h, appel visio, guide gratuit
 
-- Le site promet une **réponse sous 2 h, du lundi au vendredi de 9 h à 18 h** (formulaires, page d'accueil, pages SEO). Si ce délai change, modifie-le dans `build/templates/index.tpl.html`, `build/partials.py`, `build/articles.py`, `build/pages_fr.py`, `build/metiers.py` et `script.js`.
+- Le site promet une **réponse sous 2 h, du lundi au samedi de 8 h à minuit**, les mêmes horaires que la fiche Google (dimanche fermé). Si les horaires changent, change-les **aussi sur la fiche Google** et dans `build/templates/index.tpl.html` (textes + `openingHoursSpecification`), `build/ar.json` et `script.js` (messages et statut « Studio ouvert / Fermé »).
+- **Avis Google sur l'accueil** : la section « Ce que disent nos clients » (`id="avis"` dans `build/templates/index.tpl.html`) reprend de vrais avis de la fiche Google. Quand de nouveaux avis arrivent, ajoute-les ou remplace un extrait, et mets à jour la note et le nombre d'avis (« 5,0 », « 3 avis sur Google »). N'y mets jamais d'avis inventé.
 - Le bouton **« Appel visio de 30 min »** ouvre la fenêtre de réservation (visio, téléphone ou studio). La demande arrive dans l'admin et l'ERP comme un **Rendez-vous**, avec la date, l'heure, le format et l'email pour envoyer le lien Google Meet ou WhatsApp vidéo.
 - Le **guide gratuit** (« 12 points à vérifier avant de créer votre site », PDF de 5 pages) est proposé sur les pages en français : Conseils, articles, villes et métiers. La personne laisse son nom et son email, le PDF se télécharge, et la demande arrive comme un **Contact** avec « Guide gratuit » dans les détails.
   - Le PDF est dans `assets/guide/`. Sa source est `build/guide/guide-site-web-maroc.html`. Pour le régénérer après une modification : `python build/guide/make_pdf.py` (Python et Playwright nécessaires).
