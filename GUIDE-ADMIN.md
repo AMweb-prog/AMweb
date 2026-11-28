@@ -163,7 +163,8 @@ Si tu vois `content: defaults`, les variables de l'étape 5a manquent ou ont ét
 3. Clique sur **Publier le site** : le site est reconstruit et à jour en 1 à 2 minutes.
 
 Astuces :
-- **Prix dans un texte** : dans un article, écris `{{prix:vitrine}}`, `{{prix:ecommerce}}` ou `{{prix:premium}}` (ou utilise le menu « Insérer un prix »). Le prix à jour s'affiche, et il suivra tes futurs changements tout seul. De même : `{{duree:vitrine}}` et `{{duree:ecommerce}}`.
+- **Les offres** (depuis le 27/11/2026) : Landing page `landing` (280 MAD, livrée en 24 h max, sans hébergement), Site Vitrine `vitrine` (1 200 MAD), Site sur mesure `ecommerce` (dès 4 999 MAD, l'ancien Site E-commerce), Pack Premium `premium` (dès 8 499 MAD), Maintenance `maintenance`, Système de fidélité `fidelite` (189 MAD par trimestre, installation gratuite). Les identifiants entre accents graves ne changent pas, même si le nom affiché change.
+- **Prix dans un texte** : dans un article, écris `{{prix:landing}}`, `{{prix:vitrine}}`, `{{prix:ecommerce}}`, `{{prix:premium}}` ou `{{prix:fidelite}}` (ou utilise le menu « Insérer un prix »). Le prix à jour s'affiche, et il suivra tes futurs changements tout seul. De même : `{{duree:landing}}`, `{{duree:vitrine}}` et `{{duree:ecommerce}}`.
 - **Réalisations** : un projet ne s'affiche que s'il a une image. L'image est redimensionnée et compressée automatiquement. La section reste cachée tant qu'il n'y a ni projet ni avis.
 - **Avis** : publie uniquement de vrais avis, avec l'accord du client.
 - **Articles** : chaque article existe en français, et l'anglais et l'arabe sont facultatifs. Pour traduire, ouvre l'onglet de la langue, puis **Partir du texte FR** : le texte est copié en brouillon, tu le traduis, tu coches **En ligne** et tu enregistres. Les versions EN et AR ne s'affichent que si la version française est en ligne.

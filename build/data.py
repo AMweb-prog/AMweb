@@ -9,7 +9,8 @@
 import json, os, sys, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OFFER_IDS = ('vitrine', 'ecommerce', 'premium', 'maintenance')
+OFFER_IDS = ('vitrine', 'ecommerce', 'premium', 'maintenance')   # required in Supabase
+OPTIONAL_OFFER_IDS = ('landing', 'fidelite')                      # taken from defaults.json until added in Supabase
 
 
 def _get(url, key, table, query):
@@ -50,6 +51,9 @@ def load():
         sys.exit(f'[data] ERROR: table "offres" is missing {missing}. Run supabase/seed.sql once.')
     if not any(a.get('lang') == 'fr' for a in articles):
         sys.exit('[data] ERROR: no published French article in Supabase. Run supabase/seed.sql once, or publish an article.')
+    for o in data['offres']:                                       # new offers not yet in Supabase: keep the defaults
+        if o['id'] in OPTIONAL_OFFER_IDS and o['id'] not in have:
+            offres.append(o)
     data.update(offres=offres, articles=articles, realisations=realisations, avis=avis, source='supabase')
     print(f'[data] Supabase: {len(articles)} articles, {len(realisations)} realisations, {len(avis)} avis')
     return data

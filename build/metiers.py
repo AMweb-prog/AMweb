@@ -12,10 +12,10 @@ from leads import guide_block, visio_btn
 HUB = 'creation-site-web-par-metier.html'
 OFFERS = {
     'vitrine': ('Site Vitrine', '{{prix:vitrine}}', '{{prixnum:vitrine}}'),
-    'ecommerce': ('Site E-commerce', '{{prix:ecommerce}}', '{{prixnum:ecommerce}}'),
-    'premium': ('Site Premium', 'dès {{prix:premium}}', '{{prixnum:premium}}'),
+    'ecommerce': ('Site sur mesure', 'dès {{prix:ecommerce}}', '{{prixnum:ecommerce}}'),
+    'premium': ('Pack Premium', 'dès {{prix:premium}}', '{{prixnum:premium}}'),
 }
-CITIES = [('kenitra', 'Kénitra'), ('rabat', 'Rabat'), ('sale', 'Salé')]
+CITIES = [('kenitra', 'Kénitra'), ('rabat', 'Rabat'), ('sale', 'Salé'), ('temara', 'Témara')]
 # "le site d'un barbier", "d'une parapharmacie"...
 OF = {
     'parapharmacie': "d'une parapharmacie", 'animalerie': "d'une animalerie", 'boutique-vetements': "d'une boutique de vêtements",
@@ -83,7 +83,7 @@ def prices_block(m):
         mark = ' style="border-color:var(--accent-fg)"' if key == m['offer'] else ''
         tag = ' · conseillé' if key == m['offer'] else ''
         small = {'vitrine': '3 pages sur mesure, SEO de base, hébergement 1 an',
-                 'ecommerce': 'Boutique complète, paiement intégré, SEO avancé',
+                 'ecommerce': 'Boutique en ligne ou fonctionnalités au choix, SEO avancé',
                  'premium': 'Application, CRM, réservations, défini en rendez-vous'}[key]
         rows.append(f'<a href="offres.html#{key}"{mark}><span>{name}{tag}</span><strong>{price} MAD</strong><small>{small}</small></a>')
     return '\n          '.join(rows)
@@ -168,7 +168,7 @@ def metier_page(m):
             {visio_btn()}
           </div>
         </div>
-        <p class="related-links">Nous créons aussi des sites pour : {rel_links}. Voir <a href="{HUB}">tous les métiers</a>. Nous travaillons à {city_links} et partout au Maroc.</p>
+        <p class="related-links">Nous créons aussi des sites pour : {rel_links}. Voir <a href="{HUB}">tous les métiers</a>. Nous travaillons à {city_links} et <a href="creation-site-web-maroc.html">partout au Maroc</a>.</p>
       </div>
     </section>'''
 
@@ -189,7 +189,7 @@ def metier_page(m):
          "areaServed": [{"@type": "City", "name": n, "sameAs": WIKI[s][0]} for s, n in CITIES] + [{"@type": "Country", "name": "Maroc"}],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": f"Sites web pour {who}", "itemListElement": [
              {"@type": "Offer", "name": oname, "priceCurrency": "MAD", "url": BASE + "offres.html#" + m['offer'],
-              **({"priceSpecification": {"@type": "PriceSpecification", "minPrice": onum, "priceCurrency": "MAD"}} if m['offer'] == 'premium' else {"price": onum})}]}},
+              **({"priceSpecification": {"@type": "PriceSpecification", "minPrice": onum, "priceCurrency": "MAD"}} if m['offer'] in ('premium', 'ecommerce') else {"price": onum})}]}},
         faq_schema(m['faq']),
         dict(crumbs_schema([('Accueil', ''), ('Création site web par métier', HUB), (cap(m['name']), path)]), **{"@id": BASE + path + "#breadcrumb"})]}
 
@@ -247,7 +247,7 @@ def hub_page():
             {visio_btn()}
           </div>
         </div>
-        <p class="related-links">Nous travaillons à {city_links} et partout au Maroc. Lisez aussi nos <a href="conseils.html">conseils pour réussir en ligne</a>.</p>
+        <p class="related-links">Nous travaillons à {city_links} et <a href="creation-site-web-maroc.html">partout au Maroc</a>. Lisez aussi nos <a href="conseils.html">conseils pour réussir en ligne</a>.</p>
       </div>
     </section>'''
     schema = {"@context": "https://schema.org", "@graph": [
@@ -290,11 +290,19 @@ def llms_txt():
              "référencement local et marketing digital, pour les entreprises de Kénitra, Rabat, Salé et de tout le Maroc. Prix affichés, facilités de paiement.", "",
              "## Pages principales",
              f"- [Accueil]({BASE}): présentation, services, méthode, contact",
-             f"- [Offres et prix]({BASE}offres): Site Vitrine, Site E-commerce, Site Premium",
+             f"- [Offres et prix]({BASE}offres): Landing page, Site Vitrine, Site sur mesure, Pack Premium, système de fidélité, maintenance",
              f"- [Conseils]({BASE}conseils): articles pour réussir en ligne au Maroc",
              f"- [Création de site web par métier]({BASE}{HUB[:-5]}): le site adapté à chaque activité", "",
+             "## Offres et prix (en dirhams, facilités de paiement)",
+             "- Landing page : {{prix:landing}} MAD, une page sur mesure livrée en 24 h maximum (domaine et hébergement en option)",
+             "- Site Vitrine : {{prix:vitrine}} MAD, 3 pages sur mesure, SEO de base, hébergement 1 an inclus, livré en {{duree:vitrine}}",
+             "- Site sur mesure : dès {{prix:ecommerce}} MAD, pages illimitées, boutique en ligne ou fonctionnalités au choix, paiement intégré, SEO avancé",
+             "- Pack Premium : dès {{prix:premium}} MAD, application web ou mobile, CRM, SEO avancé, prix défini en rendez-vous",
+             "- Système de fidélité digitale : installation gratuite, puis {{prix:fidelite}} MAD par trimestre",
+             "- Maintenance : formule mensuelle sur devis", "",
              "## Villes"]
     lines += [f"- [Création de site web à {n}]({BASE}creation-site-web-{s})" for s, n in CITIES]
+    lines += [f"- [Création de site web au Maroc]({BASE}creation-site-web-maroc): partout au Maroc, à distance"]
     lines += ["", "## Sites web par métier"]
     lines += [f"- [{cap(plain(m['h1']))}]({BASE}creation-site-web-{m['slug']}): {', '.join(lc(f[1]) for f in m['feats'][:3])}" for m in METIERS]
     lines += ["", "## Contact", "- Téléphone et WhatsApp : +212 780 611 376", "- Email : contact@amweb.ma", "- Kénitra, Maroc", ""]

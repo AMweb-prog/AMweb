@@ -56,13 +56,19 @@
           { "@type": "City", "name": "Kénitra", "sameAs": "https://fr.wikipedia.org/wiki/K%C3%A9nitra" },
           { "@type": "City", "name": "Rabat", "sameAs": "https://fr.wikipedia.org/wiki/Rabat" },
           { "@type": "City", "name": "Salé", "sameAs": "https://fr.wikipedia.org/wiki/Sal%C3%A9" },
+          { "@type": "City", "name": "Témara", "sameAs": "https://fr.wikipedia.org/wiki/T%C3%A9mara" },
+          { "@type": "City", "name": "Skhirat" },
+          { "@type": "City", "name": "Mehdia" },
+          { "@type": "City", "name": "Sidi Kacem" },
+          { "@type": "City", "name": "Sidi Slimane" },
+          { "@type": "City", "name": "Khémisset" },
           { "@type": "AdministrativeArea", "name": "Rabat-Salé-Kénitra" },
           { "@type": "Country", "name": "Maroc", "sameAs": "https://fr.wikipedia.org/wiki/Maroc" }
         ],
-        "knowsAbout": ["Création de site web", "Site vitrine", "Site e-commerce", "Application web sur mesure", "CRM sur mesure", "Référencement naturel (SEO)", "SEO local et Google Business Profile", "Marketing digital", "Google Ads", "Publicité Instagram, TikTok et Facebook"],
+        "knowsAbout": ["Création de site web", "Landing page", "Site vitrine", "Site e-commerce", "Carte de fidélité digitale", "Application web sur mesure", "CRM sur mesure", "Référencement naturel (SEO)", "SEO local et Google Business Profile", "Marketing digital", "Google Ads", "Publicité Instagram, TikTok et Facebook"],
         "keywords": "__LD_KW__",
         "knowsLanguage": ["fr", "ar", "en"],
-        "priceRange": "MAD {{prixnum:vitrine}} - MAD {{prixnum:premium}}+",
+        "priceRange": "MAD {{prixnum:landing}} - MAD {{prixnum:premium}}+",
         "currenciesAccepted": "MAD",
         "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "23:59" }],
         "sameAs": ["https://maps.google.com/?cid=13379677510592104336", "https://www.instagram.com/amweb.ma/", "https://www.tiktok.com/@amweb.ma"],
@@ -70,15 +76,19 @@
           "@type": "OfferCatalog",
           "name": "Services digitaux AMweb",
           "itemListElement": [
+            { "@type": "Offer", "name": "Landing page", "url": "https://www.amweb.ma/offres.html#landing", "price": "{{prixnum:landing}}", "priceCurrency": "MAD", "description": "Landing page d'une page sur mesure, responsive, avec bouton WhatsApp et formulaire, livrée en 24 h maximum." },
             { "@type": "Offer", "name": "Site Vitrine", "url": "https://www.amweb.ma/offres.html#vitrine", "price": "{{prixnum:vitrine}}", "priceCurrency": "MAD", "description": "Site vitrine professionnel de 3 pages, design responsive, SEO de base et hébergement 1 an." },
-            { "@type": "Offer", "name": "Site E-commerce", "url": "https://www.amweb.ma/offres.html#ecommerce", "price": "{{prixnum:ecommerce}}", "priceCurrency": "MAD", "description": "Boutique en ligne complète avec paiement intégré, tableau de bord et SEO avancé." },
-            { "@type": "Offer", "name": "Site Premium", "url": "https://www.amweb.ma/offres.html#premium", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "{{prixnum:premium}}", "priceCurrency": "MAD" }, "description": "Solution sur mesure : application, CRM, SEO avancé et design haut de gamme. Prix à partir de {{prix:premium}} MAD, défini en rendez-vous." }
+            { "@type": "Offer", "name": "Site sur mesure", "url": "https://www.amweb.ma/offres.html#ecommerce", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "{{prixnum:ecommerce}}", "priceCurrency": "MAD" }, "description": "Site sur mesure : boutique en ligne ou fonctionnalités au choix, paiement intégré, tableau de bord et SEO avancé. Dès {{prix:ecommerce}} MAD." },
+            { "@type": "Offer", "name": "Pack Premium", "url": "https://www.amweb.ma/offres.html#premium", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "{{prixnum:premium}}", "priceCurrency": "MAD" }, "description": "Solution sur mesure : application, CRM, SEO avancé et design haut de gamme. Prix à partir de {{prix:premium}} MAD, défini en rendez-vous." },
+            { "@type": "Offer", "name": "Système de fidélité digitale", "url": "https://www.amweb.ma/offres.html#fidelite", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "{{prixnum:fidelite}}", "priceCurrency": "MAD", "billingDuration": 3, "unitCode": "MON" }, "description": "Carte de fidélité digitale pour commerces : installation gratuite, puis {{prix:fidelite}} MAD par trimestre." }
           ]
         },
         "subjectOf": [
           { "@type": "WebPage", "name": "Création de site web à Kénitra", "url": "https://www.amweb.ma/creation-site-web-kenitra.html" },
           { "@type": "WebPage", "name": "Création de site web à Rabat", "url": "https://www.amweb.ma/creation-site-web-rabat.html" },
           { "@type": "WebPage", "name": "Création de site web à Salé", "url": "https://www.amweb.ma/creation-site-web-sale.html" },
+          { "@type": "WebPage", "name": "Création de site web à Témara", "url": "https://www.amweb.ma/creation-site-web-temara.html" },
+          { "@type": "WebPage", "name": "Création de site web au Maroc", "url": "https://www.amweb.ma/creation-site-web-maroc.html" },
           { "@type": "CollectionPage", "name": "Création de site web par métier", "url": "https://www.amweb.ma/creation-site-web-par-metier.html" }
         ]
       },
@@ -374,27 +384,38 @@
     <section class="section" id="offers" aria-labelledby="offers-title" style="padding-top:0">
       <div class="wrap">
         <div class="offers-head">
-          <h2 class="h2 display" id="offers-title" data-reveal>[[Des offres claires, dès {{prix:vitrine}} MAD.|Clear offers, from {{prix:vitrine}} MAD.]]</h2>
+          <h2 class="h2 display" id="offers-title" data-reveal>[[Des offres claires, dès {{prix:landing}} MAD.|Clear offers, from {{prix:landing}} MAD.]]</h2>
           <p class="pay-note"><i class="ph ph-hand-coins" aria-hidden="true"></i>[[Facilités de paiement disponibles sur toutes les formules.|Payment plans available on every package.]]</p>
         </div>
         <div class="bento">
           <article class="tile tile-feature">
-            <a class="tile-link" href="{{HOME}}offres.html#ecommerce" aria-label="[[Voir l'offre Site E-commerce|See the E-commerce Site plan]]"></a>
+            <a class="tile-link" href="{{HOME}}offres.html#ecommerce" aria-label="[[Voir l'offre Site sur mesure|See the Custom Website plan]]"></a>
             <div class="tile-top">
               <span class="tile-kicker">[[Professionnel|Professional]]</span>
               <span class="tile-badge">[[Le plus populaire|Most popular]]</span>
             </div>
             <div>
-              <h3 class="tile-name display">[[Site E-commerce|E-commerce site]]</h3>
+              <h3 class="tile-name display">[[Site sur mesure|Custom website]]</h3>
               <ul class="tile-list" style="margin-top:22px">
-                <li><i class="ph ph-check"></i>[[Boutique en ligne complète|Full online store]]</li>
+                <li><i class="ph ph-check"></i>[[Boutique en ligne ou réservation|Online store or booking]]</li>
                 <li><i class="ph ph-check"></i>[[Paiement en ligne intégré|Integrated payments]]</li>
                 <li><i class="ph ph-check"></i>[[Tableau de bord admin|Admin dashboard]]</li>
                 <li><i class="ph ph-check"></i>[[SEO avancé|Advanced SEO]]</li>
               </ul>
             </div>
             <div class="tile-top" style="align-items:flex-end">
-              <div class="price"><span class="price-amt">{{prix:ecommerce}}</span><span class="price-cur">MAD</span></div>
+              <div class="price"><span class="price-from">[[dès|from]]</span><span class="price-amt">{{prix:ecommerce}}</span><span class="price-cur">MAD</span></div>
+              <span class="tile-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+            </div>
+          </article>
+
+          <article class="tile">
+            <a class="tile-link" href="{{HOME}}offres.html#landing" aria-label="[[Voir l'offre Landing page|See the Landing page plan]]"></a>
+            <span class="tile-kicker">[[Express|Express]]</span>
+            <h3 class="tile-name display">[[Landing page|Landing page]]</h3>
+            <p style="color:var(--muted);font-size:15.5px">[[Une page sur mesure pour une offre ou une campagne, livrée en 24 h maximum.|One custom page for an offer or a campaign, delivered within 24 hours.]]</p>
+            <div class="tile-top" style="margin-top:auto;align-items:flex-end">
+              <div class="price"><span class="price-amt">{{prix:landing}}</span><span class="price-cur">MAD</span></div>
               <span class="tile-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
             </div>
           </article>
@@ -411,12 +432,23 @@
           </article>
 
           <article class="tile">
-            <a class="tile-link" href="{{HOME}}offres.html#premium" aria-label="[[Voir l'offre Site Premium|See the Premium Site plan]]"></a>
-            <span class="tile-kicker">[[Premium sur mesure|Custom premium]]</span>
-            <h3 class="tile-name display">[[Site Premium|Premium site]]</h3>
+            <a class="tile-link" href="{{HOME}}offres.html#premium" aria-label="[[Voir l'offre Pack Premium|See the Premium Pack plan]]"></a>
+            <span class="tile-kicker">[[Premium|Premium]]</span>
+            <h3 class="tile-name display">[[Pack Premium|Premium pack]]</h3>
             <p style="color:var(--muted);font-size:15.5px">[[Application, CRM, SEO avancé et design haut de gamme. Prix défini ensemble en rendez-vous.|App, CRM, advanced SEO and high-end design. Price set together in a meeting.]]</p>
             <div class="tile-top" style="margin-top:auto;align-items:flex-end">
               <div class="price"><span class="price-from">[[dès|from]]</span><span class="price-amt">{{prix:premium}}</span><span class="price-cur">MAD</span></div>
+              <span class="tile-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+            </div>
+          </article>
+
+          <article class="tile">
+            <a class="tile-link" href="{{HOME}}offres.html#fidelite" aria-label="[[Voir le système de fidélité|See the loyalty system]]"></a>
+            <span class="tile-kicker">[[Fidélité|Loyalty]]</span>
+            <h3 class="tile-name display">[[Système de fidélité|Loyalty system]]</h3>
+            <p style="color:var(--muted);font-size:15.5px">[[Carte de fidélité digitale, points et récompenses automatiques. Installation gratuite.|Digital loyalty card, automatic points and rewards. Free setup.]]</p>
+            <div class="tile-top" style="margin-top:auto;align-items:flex-end">
+              <div class="price"><span class="price-amt">{{prix:fidelite}}</span><span class="price-cur">[[MAD / trimestre|MAD / quarter]]</span></div>
               <span class="tile-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
             </div>
           </article>

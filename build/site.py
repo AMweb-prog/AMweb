@@ -221,25 +221,25 @@ MAIN_META = {
     # Titles and descriptions are visible (browser tab, Google, WhatsApp previews): no "agence" there.
     # "Agence web" lives only in the keywords and in the structured data.
     'index': {
-        'fr': ('AMweb | Création de site web à Kénitra, e-commerce et CRM au Maroc',
-               'AMweb, studio web et digital à Kénitra : sites vitrines dès {{prix:vitrine}} MAD, boutiques en ligne, applications et CRM sur mesure, SEO et marketing digital.',
-               'agence web Kénitra, agence web Rabat, agence web Salé, agence web Maroc, création site web Kénitra, création site web Rabat, création site web Salé, création site internet Maroc, meilleure agence web Kénitra, site e-commerce Maroc, application sur mesure Maroc, CRM Maroc, SEO Maroc, AMweb'),
-        'en': ('AMweb | Web design studio in Kénitra, Morocco: websites and e-commerce',
-               'AMweb is a web and digital studio in Kénitra, Morocco: showcase websites from {{prix:vitrine}} MAD, online stores, custom apps and CRM, SEO and digital marketing.',
+        'fr': ('Création de site web à Kénitra, Rabat, Salé et au Maroc | AMweb',
+               'AMweb, studio web à Kénitra : landing page {{prix:landing}} MAD, site vitrine {{prix:vitrine}} MAD, boutiques en ligne et applications pour Kénitra, Rabat, Salé, Témara et le Maroc.',
+               'agence web Kénitra, agence web Rabat, agence web Salé, agence web Témara, agence web Maroc, création site web Kénitra, création site web Rabat, création site web Salé, création site web Témara, création site internet Maroc, landing page Maroc, carte de fidélité digitale Maroc, meilleure agence web Kénitra, site e-commerce Maroc, application sur mesure Maroc, CRM Maroc, SEO Maroc, AMweb'),
+        'en': ('AMweb | Website design in Kénitra, Rabat, Salé and Morocco',
+               'AMweb, web studio in Kénitra: landing page {{prix:landing}} MAD, showcase site {{prix:vitrine}} MAD, online stores and custom apps for Kénitra, Rabat, Salé, Témara and all of Morocco.',
                'web agency Morocco, web agency Kénitra, web agency Rabat, web design agency Morocco, best web agency Morocco, website design Kénitra, website creation Morocco, e-commerce Morocco, custom app Morocco, CRM Morocco, SEO Morocco'),
-        'ar': ('AMweb | تصميم مواقع الويب والمتاجر الإلكترونية في القنيطرة بالمغرب',
-               'AMweb استوديو ويب ورقمي في القنيطرة: مواقع تعريفية ابتداءً من {{prix:vitrine}} درهم، متاجر إلكترونية، تطبيقات وأنظمة CRM حسب الطلب، تحسين محركات البحث والتسويق الرقمي.',
+        'ar': ('AMweb | تصميم المواقع في القنيطرة والرباط وسلا وكل المغرب',
+               'AMweb استوديو ويب في القنيطرة: صفحة هبوط {{prix:landing}} درهم، موقع تعريفي {{prix:vitrine}} درهم، متاجر إلكترونية وتطبيقات للقنيطرة والرباط وسلا وتمارة وكل المغرب.',
                'وكالة ويب القنيطرة, وكالة تصميم مواقع الرباط, وكالة ويب سلا, وكالة رقمية المغرب, تصميم مواقع القنيطرة, إنشاء موقع إلكتروني المغرب, متجر إلكتروني المغرب, تطبيقات حسب الطلب, CRM المغرب, تحسين محركات البحث'),
     },
     'offres': {
-        'fr': ('Prix site web Maroc 2026 : offres dès {{prix:vitrine}} MAD | AMweb Kénitra',
-               'Tarifs AMweb : Site Vitrine 3 pages {{prix:vitrine}} MAD, Site E-commerce {{prix:ecommerce}} MAD, Site Premium dès {{prix:premium}} MAD. Hébergement inclus, facilités de paiement, devis gratuit.',
-               'prix site web Maroc, tarif création site web Maroc, prix agence web Maroc, prix site e-commerce Maroc, devis site web Kénitra, devis site web Rabat, forfait site vitrine Maroc, AMweb offres'),
-        'en': ('Website prices in Morocco: packages from {{prix:vitrine}} MAD | AMweb',
-               'AMweb packages: 3-page showcase site {{prix:vitrine}} MAD, e-commerce site {{prix:ecommerce}} MAD, premium with app and CRM from {{prix:premium}} MAD. Hosting included, payment plans.',
+        'fr': ('Prix site web Maroc 2026 : offres dès {{prix:landing}} MAD | AMweb Kénitra',
+               'Tarifs AMweb : landing page {{prix:landing}} MAD, Site Vitrine {{prix:vitrine}} MAD, Site sur mesure dès {{prix:ecommerce}} MAD, Pack Premium dès {{prix:premium}} MAD. Facilités de paiement.',
+               'prix site web Maroc, tarif création site web Maroc, prix agence web Maroc, prix landing page Maroc, prix site e-commerce Maroc, carte de fidélité digitale prix, devis site web Kénitra, devis site web Rabat, devis site web Salé, forfait site vitrine Maroc, AMweb offres'),
+        'en': ('Website prices in Morocco: packages from {{prix:landing}} MAD | AMweb',
+               'AMweb packages: landing page {{prix:landing}} MAD, showcase site {{prix:vitrine}} MAD, custom website from {{prix:ecommerce}} MAD, Premium Pack from {{prix:premium}} MAD. Payment plans.',
                'website price Morocco, web agency prices Morocco, e-commerce price Morocco, web design quote Morocco'),
-        'ar': ('أسعار إنشاء المواقع في المغرب: عروض ابتداءً من {{prix:vitrine}} درهم | AMweb',
-               'عروض AMweb: موقع تعريفي من 3 صفحات بـ {{prix:vitrine}} درهم، متجر إلكتروني بـ {{prix:ecommerce}} درهم، بريميوم ابتداءً من {{prix:premium}} درهم. الاستضافة مشمولة، تسهيلات في الأداء.',
+        'ar': ('أسعار إنشاء المواقع في المغرب: عروض ابتداءً من {{prix:landing}} درهم | AMweb',
+               'عروض AMweb: صفحة هبوط بـ {{prix:landing}} درهم، موقع تعريفي بـ {{prix:vitrine}} درهم، موقع حسب الطلب ابتداءً من {{prix:ecommerce}} درهم، باقة بريميوم ابتداءً من {{prix:premium}} درهم. تسهيلات في الأداء.',
                'سعر موقع إلكتروني المغرب, أسعار وكالة ويب المغرب, سعر متجر إلكتروني المغرب, عرض سعر موقع'),
     },
 }
@@ -339,13 +339,13 @@ def site_data_js():
             if role: t['role'] = role
             testimonials.append(t)
     offers = {}
-    for i in ('vitrine', 'ecommerce', 'premium'):
+    for i in ('landing', 'vitrine', 'ecommerce', 'premium'):
         o = offer(i)
         if o.get('prix') is None:
             continue
         e = {'price': {l: fmt_num(o['prix'], l) for l in DIRS}}
         if o.get('duree_fr'):
-            e['time'] = {'fr': 'Livré en ' + o['duree_fr'], 'en': 'Delivered in ' + (o.get('duree_en') or o['duree_fr']),
+            e['time'] = {'fr': ('Livrée en ' if i == 'landing' else 'Livré en ') + o['duree_fr'], 'en': 'Delivered in ' + (o.get('duree_en') or o['duree_fr']),
                          'ar': 'التسليم خلال ' + (o.get('duree_ar') or o['duree_fr'])}
         offers[i] = e
     js = ('/* Generated by build/site.py from the admin content. Do not edit by hand: use the admin (amweb.ma/admin). */\n'

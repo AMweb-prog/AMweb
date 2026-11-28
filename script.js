@@ -151,10 +151,12 @@
 
   /* ---------------- Contact form -> WhatsApp ---------------- */
   const PLANS = {
+    landing: { fr: 'Landing page', en: 'Landing page', ar: 'صفحة هبوط' },
     vitrine: { fr: 'Site Vitrine', en: 'Showcase site', ar: 'موقع تعريفي' },
-    ecommerce: { fr: 'Site E-commerce', en: 'E-commerce site', ar: 'متجر إلكتروني' },
-    premium: { fr: 'Site Premium', en: 'Premium site', ar: 'موقع بريميوم' },
-    maintenance: { fr: 'Maintenance mensuelle', en: 'Monthly maintenance', ar: 'الصيانة الشهرية' }
+    ecommerce: { fr: 'Site sur mesure', en: 'Custom website', ar: 'موقع حسب الطلب' },
+    premium: { fr: 'Pack Premium', en: 'Premium pack', ar: 'باقة بريميوم' },
+    maintenance: { fr: 'Maintenance mensuelle', en: 'Monthly maintenance', ar: 'الصيانة الشهرية' },
+    fidelite: { fr: 'Système de fidélité', en: 'Loyalty system', ar: 'نظام الولاء' }
   };
   /* ---------------- Send a form to the AMweb admin (/api/submit). WhatsApp stays available as a fallback. ---------------- */
   function sendLead(payload, opts) {
@@ -660,9 +662,10 @@
     const ans = {};
     let i = 0;
     const META = {
-      vitrine: { price: '3 000', time: { fr: 'Livré en 1 à 2 semaines', en: 'Delivered in 1 to 2 weeks', ar: 'التسليم خلال 1 إلى 2 أسابيع' } },
-      ecommerce: { price: '7 500', time: { fr: 'Livré en 3 à 4 semaines', en: 'Delivered in 3 to 4 weeks', ar: 'التسليم خلال 3 إلى 4 أسابيع' } },
-      premium: { price: '10 000', from: true, time: { fr: 'Prix et délai définis en rendez-vous', en: 'Price and timeline set in a meeting', ar: 'السعر والمدة يُحدَّدان خلال موعد' } }
+      landing: { price: '280', time: { fr: 'Livrée en 24 h maximum', en: 'Delivered within 24 hours', ar: 'التسليم خلال 24 ساعة كحد أقصى' } },
+      vitrine: { price: '1 200', time: { fr: 'Livré en 1 à 2 semaines', en: 'Delivered in 1 to 2 weeks', ar: 'التسليم خلال 1 إلى 2 أسابيع' } },
+      ecommerce: { price: '4 999', from: true, time: { fr: 'Livré en 3 à 4 semaines', en: 'Delivered in 3 to 4 weeks', ar: 'التسليم خلال 3 إلى 4 أسابيع' } },
+      premium: { price: '8 499', from: true, time: { fr: 'Prix et délai définis en rendez-vous', en: 'Price and timeline set in a meeting', ar: 'السعر والمدة يُحدَّدان خلال موعد' } }
     };
     // Prices and timelines published from the admin (assets/data/realisations.js) override the defaults above
     const OFFERS = window.AMWEB_OFFERS || {};
@@ -673,11 +676,15 @@
       if (o.time && o.time[lang]) META[k].time = Object.assign({}, META[k].time, { [lang]: o.time[lang] });
     });
     const R = {
+      landing: [
+        { fr: 'Une page sur mesure pour une offre, un événement ou une campagne', en: 'One custom page for an offer, an event or a campaign', ar: 'صفحة واحدة حسب الطلب لعرض أو حدث أو حملة' },
+        { fr: 'Bouton WhatsApp, formulaire et SEO de base', en: 'WhatsApp button, form and basic SEO', ar: 'زر واتساب واستمارة وSEO أساسي' },
+        { fr: 'Livrée en 24 h maximum', en: 'Delivered within 24 hours', ar: 'التسليم خلال 24 ساعة كحد أقصى' }],
       vitrine: [
         { fr: '3 pages sur mesure, idéal pour présenter votre activité', en: '3 custom pages, ideal to present your business', ar: '3 صفحات حسب الطلب، مثالية لتقديم نشاطك' },
         { fr: 'Design responsive et SEO de base', en: 'Responsive design and basic SEO', ar: 'تصميم متجاوب وSEO أساسي' },
         { fr: 'Hébergement 1 an inclus', en: '1 year hosting included', ar: 'استضافة سنة مشمولة' }],
-      sell: { fr: 'Boutique en ligne complète avec paiement intégré', en: 'Full online store with integrated payment', ar: 'متجر إلكتروني متكامل مع دفع مدمج' },
+      sell: { fr: 'Boutique en ligne avec paiement intégré', en: 'Online store with integrated payment', ar: 'متجر إلكتروني مع دفع مدمج' },
       pages: { fr: 'Pages illimitées pour toutes vos offres', en: 'Unlimited pages for all your offers', ar: 'صفحات غير محدودة لكل عروضك' },
       ecommerce: [
         { fr: 'Tableau de bord admin et SEO avancé', en: 'Admin dashboard and advanced SEO', ar: 'لوحة تحكم وSEO متقدم' },
@@ -691,20 +698,21 @@
     function decide() {
       if (ans.custom === 'yes') return 'premium';
       if (ans.sell === 'sell' || ans.pages === 'm' || ans.pages === 'l') return 'ecommerce';
+      if (ans.pages === 'one') return 'landing';
       return 'vitrine';
     }
     function reasons(p) {
       if (p !== 'ecommerce') return R[p];
       const r = [];
       if (ans.sell === 'sell') r.push(R.sell);
-      if (ans.pages && ans.pages !== 's') r.push(R.pages);
+      if (ans.pages && ans.pages !== 's' && ans.pages !== 'one') r.push(R.pages);
       return r.concat(R.ecommerce).slice(0, 3);
     }
     function note(p) {
-      if (p === 'premium' && (ans.time === 'fast' || ans.time === 'month')) return T3('Le Site Premium est construit sur mesure : on fixe ensemble le délai et le prix lors du rendez-vous.', 'The Premium site is fully custom: we set the timeline and price together in the meeting.', 'الموقع البريميوم يُبنى حسب الطلب: نحدد المدة والسعر معاً خلال الموعد.');
-      if (ans.time === 'fast' && p === 'ecommerce') return T3('Délai serré : le Site E-commerce demande 3 à 4 semaines. On peut prioriser une première version.', 'Tight timeline: the E-commerce site takes 3 to 4 weeks. We can prioritise a first version.', 'المدة ضيقة: المتجر الإلكتروني يتطلب 3 إلى 4 أسابيع. يمكننا إعطاء الأولوية لنسخة أولى.');
-      if (ans.custom === 'unsure' && p !== 'premium') return T3('Si des besoins sur mesure apparaissent (application, CRM), le Site Premium pourra prendre le relais. On en parle ensemble.', 'If custom needs come up (app, CRM), the Premium site can take over. We will talk it through.', 'إذا ظهرت احتياجات خاصة (تطبيق، CRM) يمكن للموقع البريميوم أن يتكفل بها. سنتحدث عن ذلك معاً.');
-      if (ans.sell === 'later' && p === 'vitrine') return T3('Vous pourrez passer au Site E-commerce quand vous serez prêt à vendre.', 'You can move up to the E-commerce site when you are ready to sell.', 'يمكنك الانتقال إلى المتجر الإلكتروني عندما تكون مستعداً للبيع.');
+      if (p === 'premium' && (ans.time === 'fast' || ans.time === 'month')) return T3('Le Pack Premium est construit sur mesure : on fixe ensemble le délai et le prix lors du rendez-vous.', 'The Premium Pack is fully custom: we set the timeline and price together in the meeting.', 'باقة بريميوم تُبنى حسب الطلب: نحدد المدة والسعر معاً خلال الموعد.');
+      if (ans.time === 'fast' && p === 'ecommerce') return T3('Délai serré : le Site sur mesure demande 3 à 4 semaines. On peut prioriser une première version.', 'Tight timeline: the Custom website takes 3 to 4 weeks. We can prioritise a first version.', 'المدة ضيقة: الموقع حسب الطلب يتطلب 3 إلى 4 أسابيع. يمكننا إعطاء الأولوية لنسخة أولى.');
+      if (ans.custom === 'unsure' && p !== 'premium') return T3('Si des besoins sur mesure apparaissent (application, CRM), le Pack Premium pourra prendre le relais. On en parle ensemble.', 'If custom needs come up (app, CRM), the Premium Pack can take over. We will talk it through.', 'إذا ظهرت احتياجات خاصة (تطبيق، CRM) يمكن لباقة بريميوم أن تتكفل بها. سنتحدث عن ذلك معاً.');
+      if (ans.sell === 'later' && p === 'vitrine') return T3('Vous pourrez passer au Site sur mesure, avec boutique en ligne, quand vous serez prêt à vendre.', 'You can move up to the Custom website, with an online store, when you are ready to sell.', 'يمكنك الانتقال إلى الموقع حسب الطلب مع متجر إلكتروني عندما تكون مستعداً للبيع.');
       return '';
     }
     function show(n, dir) {

@@ -23,10 +23,12 @@
   const STATUTS = { nouveau: 'Nouveau', en_cours: 'En cours', traite: 'Traité', archive: 'Archivé' };
   const DETAIL_KEYS = { forfait: 'Forfait', adresse: 'Adresse', date: 'Date souhaitée', heure: 'Heure', format: 'Format', site: 'Site actuel', activite: 'Activité', article: 'Article' };
   const OFFERS = {
+    landing: { name: 'Landing page', icon: 'rocket-launch', needsTime: true },
     vitrine: { name: 'Site vitrine', icon: 'browser', needsTime: true },
-    ecommerce: { name: 'Site e-commerce', icon: 'shopping-cart', needsTime: true },
-    premium: { name: 'Sur mesure (Premium)', icon: 'diamond', needsTime: false },
+    ecommerce: { name: 'Site sur mesure', icon: 'shopping-cart', needsTime: true },
+    premium: { name: 'Pack Premium', icon: 'diamond', needsTime: false },
     maintenance: { name: 'Maintenance', icon: 'wrench', needsTime: false, optionalPrice: true },
+    fidelite: { name: 'Système de fidélité', icon: 'tag', needsTime: false, perQuarter: true },
   };
 
   function el(tag, props, ...kids) {
@@ -617,10 +619,10 @@
       const grid = el('div', { class: 'offers' });
       Object.keys(OFFERS).forEach(id => {
         const meta = OFFERS[id], o = byId[id] || { id };
-        const price = el('span', { class: 'suffix' }, inp(`${id}.prix`, o.prix == null ? '' : o.prix, { inputmode: 'numeric', autocomplete: 'off', placeholder: meta.optionalPrice ? 'Sur devis' : '' }), el('span', { text: meta.optionalPrice ? 'MAD/mois' : 'MAD' }));
+        const price = el('span', { class: 'suffix' }, inp(`${id}.prix`, o.prix == null ? '' : o.prix, { inputmode: 'numeric', autocomplete: 'off', placeholder: meta.optionalPrice ? 'Sur devis' : '' }), el('span', { text: meta.optionalPrice ? 'MAD/mois' : meta.perQuarter ? 'MAD/trimestre' : 'MAD' }));
         const card = el('div', { class: 'card offer-card stack' },
           el('h2', null, icon(meta.icon), meta.name),
-          field(id === 'premium' ? 'Prix de départ (« dès … MAD »)' : meta.optionalPrice ? 'Prix mensuel' : 'Prix', price,
+          field(id === 'premium' || id === 'ecommerce' ? 'Prix de départ (« dès … MAD »)' : meta.optionalPrice ? 'Prix mensuel' : meta.perQuarter ? 'Prix par trimestre (installation gratuite)' : 'Prix', price,
             { optional: meta.optionalPrice, hint: meta.optionalPrice ? 'Laissez vide pour afficher « Sur devis ».' : 'En dirhams, sans centimes. Exemple : 3000 ou 3 000' }));
         if (meta.needsTime) {
           card.append(el('div', { class: 'lang-block' }, el('span', { class: 'label', text: 'Délai de livraison (affiché après « Livré en »)' }),
@@ -986,8 +988,8 @@
       });
       const tokenSel = el('select', { 'aria-label': 'Insérer un prix ou un délai', onchange: e => { if (e.target.value) { insertAround(corps, e.target.value, ''); e.target.value = ''; } } },
         el('option', { value: '', text: 'Insérer un prix…' }),
-        ['vitrine', 'ecommerce', 'premium'].map(k => el('option', { value: `{{prix:${k}}}`, text: `Prix ${OFFERS[k].name}` })),
-        ['vitrine', 'ecommerce'].map(k => el('option', { value: `{{duree:${k}}}`, text: `Délai ${OFFERS[k].name}` })));
+        ['landing', 'vitrine', 'ecommerce', 'premium', 'fidelite'].map(k => el('option', { value: `{{prix:${k}}}`, text: `Prix ${OFFERS[k].name}` })),
+        ['landing', 'vitrine', 'ecommerce'].map(k => el('option', { value: `{{duree:${k}}}`, text: `Délai ${OFFERS[k].name}` })));
       const tb = (label, b, a, title) => el('button', { type: 'button', title: title || label, onclick: () => insertAround(corps, b, a) }, label);
       const cats = Array.from(new Set(rows.filter(x => x.lang === lang).map(x => x.categorie).filter(Boolean)));
       const listId = `cats-${lang}`;

@@ -56,7 +56,7 @@ create index if not exists demandes_statut_idx on public.demandes (statut);
 
 -- ---------------------------------------------------------------- offers / prices
 create table if not exists public.offres (
-  id         text primary key check (id in ('vitrine', 'ecommerce', 'premium', 'maintenance')),
+  id         text primary key check (id in ('landing', 'vitrine', 'ecommerce', 'premium', 'maintenance', 'fidelite')),
   prix       integer check (prix is null or prix >= 0),
   duree_fr   text,
   duree_en   text,
