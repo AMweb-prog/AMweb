@@ -18,7 +18,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->"""
 
 GA = """<!-- [ANALYTICS] Google Analytics 4 + Google Tag Manager, loaded after the page (first interaction, or 2.5 s after load)
-       so they never slow down the first display. Consent Mode defaults are set earlier in CONSENT_HEAD. -->
+       so they never slow down the first display. Consent Mode defaults are set earlier in CONSENT_HEAD.
+       Microsoft Clarity (heatmaps and session recordings, project zkgyaijulx) loads only once the visitor has clicked "Accepter". -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -31,7 +32,14 @@ GA = """<!-- [ANALYTICS] Google Analytics 4 + Google Tag Manager, loaded after t
         var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5NZMHFDLNQ'; document.head.appendChild(s);
         dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
         var t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WCVJZSS4'; document.head.appendChild(t);
+        try { if (localStorage.getItem('amweb_consent') === 'granted') clarity(); } catch (e) {}
       }
+      var clarityOn = false;
+      function clarity(){
+        if (clarityOn) return; clarityOn = true;
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zkgyaijulx");
+      }
+      window.amwebClarity = clarity;   // called by script.js when the visitor clicks "Accepter"
       ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(e){ addEventListener(e, load, {once: true, passive: true}); });
       addEventListener('load', function(){ setTimeout(load, 2500); });
     })();
@@ -178,7 +186,7 @@ def chrome_bottom(c):
   </dialog>
 
   <div class="consent" id="consent" hidden role="region" aria-label="Cookies">
-    <p>[[On utilise Google Analytics pour mesurer l'audience et améliorer le site.|We use Google Analytics to measure traffic and improve the site.]] <a href="{r}confidentialite.html">[[En savoir plus|Learn more]]</a></p>
+    <p>[[On utilise Google Analytics et Microsoft Clarity pour mesurer l'audience et améliorer le site.|We use Google Analytics and Microsoft Clarity to measure traffic and improve the site.]] <a href="{r}confidentialite.html">[[En savoir plus|Learn more]]</a></p>
     <div class="consent-actions">
       <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">[[Refuser|Decline]]</button>
       <button type="button" class="btn btn-primary btn-sm" data-consent="granted">[[Accepter|Accept]]</button>

@@ -4,7 +4,7 @@ import json, re, html, zlib
 
 BASE = 'https://www.amweb.ma/'
 DATE = '2026-10-11'
-DATE_FR = '22 octobre 2026'
+DATE_FR = '28 novembre 2026'
 
 WIKI = {
     'site': ('https://fr.wikipedia.org/wiki/Site_web', 'Site web (Wikipédia)'),
@@ -373,7 +373,7 @@ def legal_pages():
         <h2>Données collectées</h2>
         <ul>
           <li><strong>Formulaires</strong> (contact, audit gratuit, rendez-vous, questions) : nom, prénom, email, téléphone, adresse, entreprise, site web et votre message. Ces informations sont enregistrées dans notre espace de gestion sécurisé, accessible uniquement à l'équipe AMweb. Si l'envoi échoue, le site vous propose de nous écrire via WhatsApp avec le même message.</li>
-          <li><strong>Mesure d'audience</strong> : si vous l'acceptez, Google Analytics collecte des données de navigation (pages vues, appareil, ville approximative) de façon agrégée.</li>
+          <li><strong>Mesure d'audience</strong> : si vous l'acceptez, Google Analytics collecte des données de navigation (pages vues, appareil, ville approximative) de façon agrégée, et Microsoft Clarity enregistre de façon anonyme les clics, les mouvements de souris et le défilement pour nous aider à améliorer les pages. Les champs de formulaire sont masqués.</li>
           <li><strong>Protection contre les abus</strong> : une empreinte anonymisée de votre adresse IP est conservée avec chaque demande pour limiter les envois automatiques. L'adresse IP elle-même n'est pas enregistrée.</li>
           <li><strong>Stockage local de votre navigateur</strong> : votre choix de thème, votre choix concernant les cookies et le brouillon du formulaire de contact. Ces données restent sur votre appareil.</li>
         </ul>
@@ -382,9 +382,9 @@ def legal_pages():
         <h2>Base légale et consentement</h2>
         <p>Les données des formulaires sont traitées avec votre consentement, au moment où vous choisissez de nous écrire. Les cookies de mesure d'audience ne sont activés qu'après votre accord. Vous pouvez modifier votre choix à tout moment : <button type="button" class="link-inline" data-consent-open>gérer les cookies</button>.</p>
         <h2>Destinataires et transferts</h2>
-        <p>Vos demandes sont réservées à AMweb et ne sont jamais revendues. Pour fonctionner, le site s'appuie sur des prestataires techniques : Vercel (hébergement du site), Supabase (base de données, serveurs situés dans l'Union européenne), Brevo (notification de vos demandes par email) et, si vous nous écrivez sur WhatsApp, Meta. La mesure d'audience utilise Google Analytics (Google). Ces services peuvent traiter des données hors du Maroc, selon leurs propres politiques de confidentialité.</p>
+        <p>Vos demandes sont réservées à AMweb et ne sont jamais revendues. Pour fonctionner, le site s'appuie sur des prestataires techniques : Vercel (hébergement du site), Supabase (base de données, serveurs situés dans l'Union européenne), Brevo (notification de vos demandes par email) et, si vous nous écrivez sur WhatsApp, Meta. La mesure d'audience utilise Google Analytics (Google) et Microsoft Clarity (Microsoft). Ces services peuvent traiter des données hors du Maroc, selon leurs propres politiques de confidentialité.</p>
         <h2>Durée de conservation</h2>
-        <p>Les demandes et les échanges sont conservés le temps nécessaire au suivi de votre demande et de la relation commerciale, puis supprimés. Les données de mesure d'audience sont conservées selon les paramètres de Google Analytics.</p>
+        <p>Les demandes et les échanges sont conservés le temps nécessaire au suivi de votre demande et de la relation commerciale, puis supprimés. Les données de mesure d'audience sont conservées selon les paramètres de Google Analytics et de Microsoft Clarity.</p>
         <h2>Vos droits</h2>
         <p>Conformément à la loi 09-08, vous disposez d'un droit d'accès, de rectification et d'opposition au traitement de vos données. Pour l'exercer, écrivez-nous à <a href="mailto:contact@amweb.ma">contact@amweb.ma</a>. Vous pouvez également adresser une réclamation à la {X('cndp', 'CNDP')}.</p>
       </div></div>
@@ -393,7 +393,7 @@ def legal_pages():
     out.append(('mentions-legales.html', shell(ml, {"@context": "https://schema.org", "@type": "WebPage", "name": "Mentions légales AMweb", "url": BASE + "mentions-legales.html"}, 'legal', robots='noindex, follow'),
                 'Mentions légales | AMweb', "Mentions légales du site amweb.ma, studio web et digital à Kénitra.", ''))
     out.append(('confidentialite.html', shell(conf, {"@context": "https://schema.org", "@type": "WebPage", "name": "Politique de confidentialité AMweb", "url": BASE + "confidentialite.html"}, 'legal'),
-                'Politique de confidentialité (loi 09-08) | AMweb', "Comment AMweb traite vos données personnelles : formulaires, hébergement, Google Analytics, cookies et vos droits selon la loi 09-08.", ''))
+                'Politique de confidentialité (loi 09-08) | AMweb', "Comment AMweb traite vos données personnelles : formulaires, hébergement, mesure d'audience, cookies et vos droits selon la loi 09-08.", ''))
     return out
 
 

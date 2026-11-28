@@ -1003,6 +1003,7 @@
       const v = b.dataset.consent;
       store.set('amweb_consent', v);
       if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: v });
+      if (v === 'granted' && typeof window.amwebClarity === 'function') window.amwebClarity();
       box.hidden = true;
     }));
     document.querySelectorAll('[data-consent-open]').forEach(b => b.addEventListener('click', () => { box.hidden = false; }));
